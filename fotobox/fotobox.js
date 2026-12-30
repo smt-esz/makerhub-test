@@ -1,6 +1,6 @@
 // Fotobox mit Greenscreen. Grundlage ist die eigene App smt-esz/greenscreen_fotobox.
-// Fotos und eigene Hintergründe liegen nur im Arbeitsspeicher. Es gibt bewusst weder Datenbank
-// noch Browserspeicher: Mit der Seite ist auch jede Aufnahme weg.
+// Aufnahmen liegen nur im Arbeitsspeicher: Mit der Seite ist auch jede Aufnahme weg.
+// Gespeichert wird nur ein eigener Hintergrund, und nur wenn jemand auf „Behalten“ tippt.
 const $=id=>document.getElementById(id)
 const c=$('c'),gl=c.getContext('webgl',{preserveDrawingBuffer:true})
 const v=document.createElement('video')
@@ -67,6 +67,7 @@ vec3 b=texture2D(bg,(u-.5)*bs+.5).rgb;gl_FragColor=vec4(mix(b,f,a),1);}`))
 // Hintergründe
 const OWN='Eigene Bilder',own=[]
 let current=null,run=0
+const madeBy=who=>who?'Hintergrund mit KI erstellt ('+who+')':''
 const blank=document.createElement('canvas')
 blank.width=16
 blank.height=9
@@ -77,8 +78,9 @@ function select(b){
  for(const x of $('strip').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b)
  $('del').hidden=!b?.own
  $('ki').hidden=!b?.ki
+ $('ki').textContent=madeBy(b?.ki)
 }
-function add(full,name,{ki=false,mine=null}={}){
+function add(full,name,{ki='',mine=null}={}){
  const b=document.createElement('button'),i=new Image()
  i.src=full.toDataURL('image/jpeg',.7)
  i.alt=''
@@ -106,7 +108,7 @@ function scene(name,top,bottom,draw){
  x.fillStyle=g
  x.fillRect(0,0,1920,1080)
  draw(x)
- return add(b,name)
+ return add(b,name,{ki:'Claude'})
 }
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})
 function toCanvas(i){
@@ -123,7 +125,7 @@ async function showSeason(name){
  const photos=await Promise.all((PHOTOS[name]||[]).map(([file,title])=>load(file).then(i=>[toCanvas(i),title],()=>null)))
  if(me!==run)return
  $('strip').textContent=''
- for(const p of photos)if(p)add(p[0],p[1],{ki:true})
+ for(const p of photos)if(p)add(p[0],p[1],{ki:'Google Gemini'})
  SEASONS[name]?.()
  for(const x of own)if(x.season===name)add(x.full,x.name,{mine:x})
  select($('strip').querySelector('button'))
@@ -136,11 +138,13 @@ $('file').onchange=async e=>{
  const files=[...e.target.files],season=$('season').value
  e.target.value=''
  let first=null
+ const fresh=[]
  for(const f of files){
   const url=URL.createObjectURL(f)
   try{
    const x={season,full:toCanvas(await load(url)),name:'Eigener Hintergrund '+(own.length+1)}
    own.push(x)
+   fresh.push(x)
    if($('season').value===season){
     if(!$('strip').querySelector('button'))$('strip').textContent=''
     const b=add(x.full,x.name,{mine:x})
@@ -150,9 +154,54 @@ $('file').onchange=async e=>{
   URL.revokeObjectURL(url)
  }
  if(first){select(first);first.scrollIntoView()}
+ if(fresh.length&&window.indexedDB)askKeep(fresh)
 }
-$('del').onclick=()=>{
- own.splice(own.indexOf(current.own),1)
+// Eigene Hintergründe behalten. Die Datenbank entsteht erst mit dem ersten „Behalten“.
+const DB='makerhub-fotobox',SHELF='hintergruende'
+function shelf(mode,work){
+ return new Promise((ok,no)=>{
+  const q=indexedDB.open(DB,1)
+  q.onupgradeneeded=()=>q.result.createObjectStore(SHELF,{keyPath:'id',autoIncrement:true})
+  q.onerror=()=>no(q.error)
+  q.onsuccess=()=>{
+   const db=q.result,t=db.transaction(SHELF,mode),r=work(t.objectStore(SHELF))
+   t.oncomplete=()=>{db.close();ok(r.result)}
+   t.onerror=t.onabort=()=>{db.close();no(t.error)}
+  }
+ })
+}
+function askKeep(list){
+ $('asktitle').textContent=list.length>1?'Hintergründe behalten?':'Hintergrund behalten?'
+ $('ask').showModal()
+ $('asknow').onclick=()=>$('ask').close()
+ $('askkeep').onclick=async()=>{
+  $('ask').close()
+  try{
+   for(const x of list){
+    const data=await new Promise(r=>x.full.toBlob(r,'image/jpeg',.9))
+    x.id=await shelf('readwrite',s=>s.add({season:x.season,name:x.name,data}))
+   }
+  }catch{alert('Behalten hat nicht geklappt. Bis zum Schließen kannst du ihn benutzen.')}
+ }
+}
+async function loadKept(){
+ if(!window.indexedDB)return
+ try{
+  if(indexedDB.databases&&!(await indexedDB.databases()).some(d=>d.name===DB))return
+  for(const {id,season,name,data} of await shelf('readonly',s=>s.getAll())){
+   const url=URL.createObjectURL(data)
+   try{own.push({id,season,name,full:toCanvas(await load(url))})}catch{}
+   URL.revokeObjectURL(url)
+  }
+ }catch{}
+}
+$('del').onclick=async()=>{
+ const x=current.own
+ if(x.id){
+  try{await shelf('readwrite',s=>s.delete(x.id))}
+  catch{return alert('Entfernen hat nicht geklappt. Versuch es noch einmal.')}
+ }
+ own.splice(own.indexOf(x),1)
  showSeason($('season').value)
 }
 
@@ -189,7 +238,17 @@ $('go').onclick=async()=>{
  }catch(e){fail(e)}
 }
 $('front').onchange=()=>openCamera().catch(fail)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running&&$('start').hidden)openCamera().catch(fail)})
+// Zurück aus einer anderen App: Läuft das Bild von selbst weiter, fragt das iPad nicht noch einmal nach der Kamera.
+document.addEventListener('visibilitychange',async()=>{
+ if(document.hidden||!running||!$('start').hidden)return
+ const track=stream?.getVideoTracks()[0]
+ if(track?.readyState==='live'){
+  v.play().catch(()=>{})
+  for(let n=0;n<15&&track.muted;n++)await new Promise(r=>setTimeout(r,100))
+  if(track!==stream?.getVideoTracks()[0]||document.hidden||track.readyState==='live'&&!track.muted)return
+ }
+ openCamera().catch(fail)
+})
 function draw(){
  requestAnimationFrame(draw)
  if(v.readyState<2||!v.videoWidth)return
@@ -237,7 +296,7 @@ $('shot').onclick=async()=>{
  openPanel('')
  for(let n=timer?3:0;n;n--){$('count').textContent=n;await new Promise(r=>setTimeout(r,1000))}
  $('count').textContent=''
- const ki=!!current?.ki
+ const ki=current?.ki||''
  c.toBlob(b=>{
   busy=false
   if(!b)return alert('Das hat nicht geklappt. Versuch es noch einmal.')
@@ -248,6 +307,7 @@ $('shot').onclick=async()=>{
   else if(!boardOpen()){
    $('review').src=last.url
    $('rvki').hidden=!ki
+   $('rvki').textContent=madeBy(ki)
    $('rv').showModal()
   }
  },'image/jpeg',.93)
@@ -366,6 +426,7 @@ function syncBoard(){
  boardPart('x').onclick=()=>{closeBoard();window.focus()}
  boardPart('n').textContent=$('count').textContent
  boardPart('ki').hidden=!current?.ki
+ boardPart('ki').textContent=madeBy(current?.ki)
  const state=run+'|'+thumbs.length+'|'+thumbs.indexOf(current)
  if(state!==boardState||!boardPart('bgs').children.length){
   boardState=state
@@ -432,4 +493,7 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 if(gl)prepareScreen()
 showStart(true)
 showSeason(MONTHS[new Date().getMonth()])
+loadKept().then(()=>{if(own.length)showSeason($('season').value)})
+// Über das Symbol merkt sich das iPad die Erlaubnis für die Kamera nicht.
+$('again').hidden=!navigator.standalone
 if(!gl||!navigator.mediaDevices)fail()

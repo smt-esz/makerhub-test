@@ -730,9 +730,9 @@ const answers=[
  {id:'info-foto-sichern',kind:'Programm',area:'Medien',question:'Wie behalte ich mein Foto aus der Fotobox?',
   short:'Sicher es, bevor du die Fotobox schließt. Danach ist es weg.',
   words:'Foto sichern speichern behalten Fotobox gelöscht weg wo ist mein Foto Bild sichern',art:'fotosichern',cover:0,
-  limit:'Ein gemeinsames iPad benutzen auch andere. Frag die Aufsicht, wohin dein Foto soll, und lösch es danach vom iPad.',
+  limit:'Zeig oder verschick ein Foto nur, wenn alle darauf Ja gesagt haben. Unsicher? Frag die Aufsicht.',
   steps:[['Du','Tipp unter deinem Foto auf „Sichern“.'],['Du','Eine Liste geht auf. Wähl „Bild sichern“.'],['Du','Öffne auf dem iPad die App „Fotos“.']],
   check:'Liegt dein Bild in der App „Fotos“ ganz hinten?',help:'Foto schon weggetippt? Tipp in der Fotobox oben auf „Fotos“. Dort liegen alle, bis du sie schließt.',
   forSteps:['greenscreen-6'],sources:[{publisher:'MakerHub',title:'Heft „Dein Foto vor dem Greenscreen“',place:'Schritt 6',guide:'greenscreen',step:'greenscreen-6'}],
-  open:'Die Liste mit „Bild sichern“ kommt vom iPad. Am Schul-iPad noch nicht nachgeprüft.',checked:false}
+  open:'Am iPad hat das Sichern geklappt. Die Medienwerkstatt prüft den Eintrag noch.',checked:false}
 ]

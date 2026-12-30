@@ -98,6 +98,14 @@ function titlePage(){
  <button data-click="overview()">Übersicht</button><button data-click="printSteps()">A5-Heft</button></div>
  </section>`
 }
+// Häkchen bleiben beim Blättern stehen, werden aber nicht gespeichert.
+const ticks={}
+function ticked(g){return ticks[g.id]??=new Set()}
+function checkState(){return ticked(guide).size===coverOf(guide).checks.length?'Alles geprüft.':''}
+function tickCheck(i,on){
+ ticked(guide)[on?'add':'delete'](i)
+ $('#allChecked').textContent=checkState()
+}
 function closingPage(){
  const c=coverOf(guide),n=guide.steps.length
  const next=c.next.map(id=>guides.find(g=>g.id===id)).filter(Boolean)
@@ -107,7 +115,8 @@ function closingPage(){
  <section class="panel bookPage bookEnd">
  <div class="row"><b>Schluss</b><div class="spacer"></div><button data-click="turn(-1)">Titelseite</button><button data-click="printSteps()">A5-Heft</button><button data-click="overview()">Übersicht</button></div>
  <div class="step"><figure aria-label="Dein Ergebnis">${coverPicture(guide)}</figure>
- <div><h2>Prüfe dein Ergebnis</h2><ul class="finalChecks">${c.checks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <div><h2>Prüfe dein Ergebnis</h2><ul class="finalChecks">${c.checks.map((t,i)=>`<li><label><input type="checkbox" ${ticked(guide).has(i)?'checked':''} data-change="tickCheck(${i},this.checked)">${esc(t)}</label></li>`).join('')}</ul>
+ <p id="allChecked" role="status">${checkState()}</p>
  <p>Stimmt etwas nicht? Geh zurück zum passenden Schritt.</p></div></div>
  <div class="row pageTurn"><button data-click="turn(${n-1})">← Zu Schritt ${n}</button><div class="spacer"></div>
  <button class="primary" data-click="guideProject()">Als Projekt speichern</button></div>

@@ -9,7 +9,7 @@ const actions=new Set(`addName adjust archive assemble assessment attachPhoto au
  openAnswer openLookup openPass openProjectGuide openStarter overview passAnswer passLook passMove passPaper passPart passStep pickFile planBoard planCard previewPlan print printSteps printTemplate projectFromSearch
  promptLog puzzle queueIdea readDraft reloadPage researchStart resetDemo restoreLocal resumeProject review saveObservation
  savePass saveRaw searchFor selectLayer selectText setFilter setProbe setwork sheet showHistory showPaper showTask
- showTrial showValue slotMenu starter stay stepEditor submission toggleVirtualSwitch turn versionInfo vote votePoster
+ showTrial showValue slotMenu starter stay stepEditor submission tickCheck toggleVirtualSwitch turn versionInfo vote votePoster
  workshopPicker zoomHole`.split(/\s+/))
 const actionParts=/([A-Za-z]\w*)\(((?:'[^']*'|[^'()])*)\)(?:;|$)/y
 const actionValues=/(?:'([^']*)'|(-?\d+)|(true|false)|(this|event|this\.(?:value|checked|selectedIndex)))(?:,(?!$)|$)/y

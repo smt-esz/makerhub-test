@@ -18,7 +18,7 @@
 </header>
 <main id="stage">
  <canvas id="c" aria-label="Kamerabild mit neuem Hintergrund"></canvas>
- <p id="ki" hidden>Dieser Hintergrund ist mit KI erstellt (Google Gemini).</p>
+ <p id="ki" hidden></p>
  <div id="count" aria-live="assertive"></div>
  <button id="shot" aria-label="Foto machen" disabled></button>
  <section id="panel" class="panel" aria-label="Einstellen" hidden>
@@ -43,13 +43,19 @@
  <p id="err" role="alert"></p>
  <p>Mach nur Fotos von Personen, die Ja gesagt haben.</p>
  <button id="go">Fotobox starten</button>
+ <p id="again" hidden>Das iPad fragt hier jedes Mal nach der Kamera. Tipp auf „Erlauben“.</p>
  <p>Deine Fotos gehen nirgendwohin. <b>Schließt du die Fotobox, sind sie gelöscht.</b> Willst du eins behalten, tipp vorher auf „Sichern“.</p>
  <button id="home2" class="quiet">Zurück zum MakerHub</button>
 </section>
 <dialog id="rv" aria-label="Dein Foto">
  <img id="review" alt="Dein Foto">
- <p id="rvki" hidden>Hintergrund mit KI erstellt (Google Gemini)</p>
+ <p id="rvki" hidden></p>
  <div class="row"><button id="back">Nächstes Foto</button><button id="drop">Löschen</button><button id="save" class="main">Sichern</button></div>
+</dialog>
+<dialog id="ask" aria-labelledby="asktitle">
+ <h2 id="asktitle">Hintergrund behalten?</h2>
+ <p>Behältst du ihn, ist er beim nächsten Mal wieder da. Er bleibt nur auf diesem iPad. Behalte keine Bilder, auf denen Menschen sind.</p>
+ <div class="row"><button id="asknow">Nur für jetzt</button><button id="askkeep" class="main">Behalten</button></div>
 </dialog>
 <dialog id="gal" aria-label="Alle Fotos">
  <div class="row"><button id="galclose">Zurück</button><button id="galsave" class="main">Alle sichern</button><button id="galdel">Alle löschen</button></div>

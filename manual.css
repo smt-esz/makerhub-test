@@ -395,8 +395,11 @@
  .bookEnd h2 {margin-top:var(--s5)}
  .bookEnd .step h2 {margin-top:0}
  .finalChecks {list-style:none;margin:0 0 var(--s4);padding:0}
- .finalChecks li {position:relative;padding:10px 10px 10px 42px;margin-bottom:6px;background:var(--check-bg);font-weight:600}
- .finalChecks li::before {content:"";position:absolute;left:12px;top:12px;width:16px;height:16px;border:2px solid var(--apply);border-radius:3px;background:var(--surface)}
+ .finalChecks li {margin-bottom:6px;background:var(--check-bg);font-weight:600}
+ .finalChecks label {display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;cursor:pointer}
+ .finalChecks input {flex:none;width:24px;height:24px;margin:0;accent-color:var(--apply)}
+ #allChecked {margin:0;font-weight:700}
+ #allChecked:empty {display:none}
  .panel.bookEnd>.row>b {background:var(--ink);color:var(--surface);border-left:6px solid var(--signal);padding:10px var(--s4);font:700 18px var(--mono);border-radius:3px}
  .onward {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
  .onward p,.onward a {margin:0;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--control-radius);background:var(--paper)}
