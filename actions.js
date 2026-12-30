@@ -2,14 +2,14 @@
 // Schreibweise: name(werte);name(werte). Erlaubt sind nur Namen aus dieser Liste und als Werte
 // 'Text', ganze Zahlen, true, false, this, event sowie this.value, this.checked und this.selectedIndex.
 // Nichts davon läuft als Programmcode. Ist eine Angabe unbekannt, passiert gar nichts.
-const actions=new Set(`addName adjust archive assemble assessment attachPhoto authorAction board brandEdit changePhase
+const actions=new Set(`addName adjust again assemble assessment attachPhoto authorAction board brandEdit changePhase
  clearError clearPhoto clearSearch closeDialog closeLookup compareCut compareSample compareView copyDraft copyVersion countPaper createDraft
- downloadProject editCard editProject enlargeCard exercise exportData exportProjects filterHave focusOn go guideProject ideaInbox
- importProjects labels launch lookupBack markLesson missionPaper missionSheet newProject openCard openComparison openGuide openIdeas
- openAnswer openLookup openPass openProjectGuide openStarter overview passAnswer passLook passMove passPaper passPart passStep pickFile planBoard planCard previewPlan print printSteps printTemplate projectFromSearch
- promptLog puzzle queueIdea readDraft reloadPage researchStart resetDemo restoreLocal resumeProject review saveObservation
+ downloadProject editCard editProject enlargeCard exercise exportData exportProjects filterHave finishBook finishProject focusOn go
+ importProjects keepDraft labels laterProject launch lookupBack markLesson missionPaper missionSheet newProject openCard openComparison openGuide openIdeas
+ openAnswer openLookup openNotes openPass openProjectGuide openStarter overview passAnswer passLook passMove passPaper passPart passStep pickFile planBoard planBook planCard previewPlan print printSteps printTemplate projectFromSearch
+ puzzle queueIdea readDraft reloadPage removeProject reopenProject researchStart resetDemo restoreLocal resumeProject review saveObservation saveStepNote
  savePass saveRaw searchFor selectLayer selectText setFilter setProbe setwork sheet showHistory showPaper showTask
- showTrial showValue slotMenu starter stay stepEditor submission tickCheck toggleVirtualSwitch turn versionInfo vote votePoster
+ showTrial showValue slotMenu startProject starter stay stepEditor submission tickCheck toggleVirtualSwitch turn versionInfo vote votePoster
  workshopPicker zoomHole`.split(/\s+/))
 const actionParts=/([A-Za-z]\w*)\(((?:'[^']*'|[^'()])*)\)(?:;|$)/y
 const actionValues=/(?:'([^']*)'|(-?\d+)|(true|false)|(this|event|this\.(?:value|checked|selectedIndex)))(?:,(?!$)|$)/y

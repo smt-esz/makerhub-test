@@ -77,7 +77,7 @@ function bookTile(g){
  const w=W.find(w=>w[0]===g.work)
  return `<button class="tile work book" style="--accent:${w[3]}" data-click="openGuide('${g.id}')">${work==='Alle'?`<span class="num">${w[1]}</span>`:''}${coverPicture(g)}<strong>${esc(g.title)}</strong><p>${esc(g.goal)}</p><small>${g.steps.length} Schritte · ${kindLabel(g)}</small></button>`
 }
-function begun(g){return Number.isInteger(store.positions?.[g.id])}
+function begun(g){return Number.isInteger(store.positions?.[g.id])&&bookState(g.id)!=='done'}
 
 function coverAnswers(g){
  const c=coverOf(g),n=g.steps.length
@@ -87,13 +87,15 @@ function coverAnswers(g){
   ['Wie viele Schritte sind es?',n+(n===1?' Schritt':' Schritte')+'. Du kannst zwischendurch aufhören, dein Schritt bleibt in diesem Browser gemerkt.']]
 }
 function titlePage(){
- const n=resume(guide),again=begun(guide)
+ const n=resume(guide),again=begun(guide),state=bookState(guide.id)
  return heading('Heft · '+W.find(w=>w[0]===guide.work)[1],guide.title)+`
  <p class="notice stepLimit">${esc(stepLimit(guide.steps[0]))}</p>
  <section class="panel bookPage bookCover">
  <figure>${coverPicture(guide)}<figcaption>Ergebnis <b>${kindLabel(guide)}</b></figcaption></figure>
  <dl>${coverAnswers(guide).map(([q,a],i)=>`<div><dt>${q}</dt><dd>${esc(a)}${i===1&&guide.prerequisites.length?`<span>Vorher · ${esc(guide.prerequisites.join(' · '))}</span>`:''}</dd></div>`).join('')}</dl>
- <div class="row pageTurn"><button class="primary" data-click="turn(${n})">${again?'Weiter mit Schritt '+(n+1):'Mit Schritt 1 anfangen'} →</button>
+ <div class="row pageTurn">${state==='done'?`<span class="bookDone">✓ ${doneLine(findBook(store.projects,guide.id))}</span><button class="primary" data-click="again('${guide.id}')">Nochmal machen</button><button data-click="turn(0)">Schritte ansehen</button><button data-click="openNotes('${guide.id}')">Meine Notizen</button>`:
+ `<button class="primary" data-click="turn(${n})">${again?'Weiter mit Schritt '+(n+1):'Mit Schritt 1 anfangen'} →</button>`}
+ ${state===''||state==='planned'?`<button id="planBook" aria-pressed="${state==='planned'}" data-click="planBook()">${state?'✓ Vorgemerkt':'Nehme ich mir vor'}</button>`:''}
  ${again&&n?'<button data-click="turn(0)">Von vorn</button>':''}
  <button data-click="overview()">Übersicht</button><button data-click="printSteps()">A5-Heft</button></div>
  </section>`
@@ -101,15 +103,20 @@ function titlePage(){
 // Häkchen bleiben beim Blättern stehen, werden aber nicht gespeichert.
 const ticks={}
 function ticked(g){return ticks[g.id]??=new Set()}
-function checkState(){return ticked(guide).size===coverOf(guide).checks.length?'Alles geprüft.':''}
+function allTicked(g){return ticked(g).size===coverOf(g).checks.length}
+function checkState(){return allTicked(guide)?'Alles geprüft.':''}
 function tickCheck(i,on){
  ticked(guide)[on?'add':'delete'](i)
  $('#allChecked').textContent=checkState()
+ const button=$('#finishBook')
+ if(!button)return
+ button.disabled=!allTicked(guide)
+ $('#finishHint').hidden=allTicked(guide)
 }
 function closingPage(){
  const c=coverOf(guide),n=guide.steps.length
  const next=c.next.map(id=>guides.find(g=>g.id===id)).filter(Boolean)
- const extras=bookExtras(guide)
+ const extras=bookExtras(guide),p=findBook(store.projects,guide.id),done=bookState(guide.id)==='done'
  return heading('Heft · '+W.find(w=>w[0]===guide.work)[1],guide.title)+`
  <p class="notice stepLimit">${esc(stepLimit(guide.steps.at(-1)))}</p>
  <section class="panel bookPage bookEnd">
@@ -117,9 +124,12 @@ function closingPage(){
  <div class="step"><figure aria-label="Dein Ergebnis">${coverPicture(guide)}</figure>
  <div><h2>Prüfe dein Ergebnis</h2><ul class="finalChecks">${c.checks.map((t,i)=>`<li><label><input type="checkbox" ${ticked(guide).has(i)?'checked':''} data-change="tickCheck(${i},this.checked)">${esc(t)}</label></li>`).join('')}</ul>
  <p id="allChecked" role="status">${checkState()}</p>
- <p>Stimmt etwas nicht? Geh zurück zum passenden Schritt.</p></div></div>
+ <p>Stimmt etwas nicht? Geh zurück zum passenden Schritt.</p>
+ ${done?'':`<label class="lastNote">Schlussnotiz · freiwillig<textarea id="lastNote" maxlength="1800" data-input="keepDraft('${guide.id}/schluss',this.value)">${esc(drafts[guide.id+'/schluss']??p?.reflection??'')}</textarea></label>`}
+ ${p?.logs.length?`<details class="myNotes"><summary>Meine Notizen · ${p.logs.length}</summary>${noteList(p)}</details>`:''}</div></div>
  <div class="row pageTurn"><button data-click="turn(${n-1})">← Zu Schritt ${n}</button><div class="spacer"></div>
- <button class="primary" data-click="guideProject()">Als Projekt speichern</button></div>
+ ${done?`<span class="bookDone">✓ ${doneLine(p)}</span><button class="primary" data-click="go('LEAF')">${names.LEAF} →</button>`:
+ `<small id="finishHint" ${allTicked(guide)?'hidden':''}>Hake zuerst alles ab.</small><button id="finishBook" class="primary" data-click="finishBook()" ${allTicked(guide)?'':'disabled'}>✓ Fertig, abhaken</button>`}</div>
  <h2>So kannst du weitermachen</h2>
  <div class="onward"><p><b>Denk nach</b>${esc(guide.reflect)}</p><p><b>Ändere etwas</b>${esc(guide.remix)}</p>
  ${next.map(g=>`<a href="#/${work==='Alle'?'Alle':g.work}/Guide/${g.id}">${coverPicture(g)}<span><b>Nächstes Heft · ${kindLabel(g)}</b>${esc(g.title)}</span></a>`).join('')}</div>

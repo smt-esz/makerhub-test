@@ -27,7 +27,7 @@ keySteps.push(...[
  cards:links.map(n=>'3DP-'+String(n).padStart(2,'0'))})))
 guides[0].steps=keySteps
 function resume(g){
- const index=store.positions?.[g.id]
+ const index=begun(g)?store.positions[g.id]:0
  return Number.isInteger(index)&&index>=0&&index<g.steps.length?index:0
 }
 // Vor Schritt 1 steht die Titelseite, nach dem letzten Schritt die Schlussseite.
@@ -56,8 +56,10 @@ function turn(i){
  step=i
  side=''
  // Das zuletzt benutzte Heft steht am Ende. Daraus liest die Startseite die Reihenfolge.
- const {[guide.id]:_,...others}=store.positions||{}
- saveLearningState({positions:{...others,[guide.id]:i}})
+ // Ein vorgemerktes Heft läuft damit. In einem fertigen Heft blättert man nur nach.
+ const state=bookState(guide.id)
+ if(state!=='done')saveLearningState({positions:{...without(guide.id),[guide.id]:i},
+  ...state==='planned'&&{projects:store.projects.map(p=>p===findBook(store.projects,guide.id)?{...p,stage:stages[2]}:p)}})
  if(guide.id==='key')history.replaceState(null,'',keyLink(i))
  else history.replaceState(null,'','#/'+work+'/Guide/'+guide.id+'/'+guide.steps[i].id)
  render()
@@ -109,7 +111,7 @@ function guideHTML(){
  <div class="row pageTurn"><button data-click="turn(${step-1})">← Zurück</button><button data-click="openLookup('${current.id}','${stepSource(current).work}')">Nachschlagen</button><div class="spacer"></div>${stepPrograms[current.id]?`<button class="besideButton" data-click="launch('${stepPrograms[current.id]}')">${stepPrograms[current.id]} öffnen</button>`:''}
  <button class="primary" data-click="turn(${step+1})">${last?'Zum Schluss':'Weiter'} →</button></div>
  <div class="bookNotes">
- <details><summary>Bild erklärt · Hilfe</summary><p>${esc(stepHint(current))}</p><p><b>${revisedWorkshopBooks.includes(current.art)?'Fehlerhilfe':'Tipp'}</b> · ${esc(stepHelp(current))}</p>${modelDetail(current)}</details></div>
+ <details><summary>Bild erklärt · Hilfe</summary><p>${esc(stepHint(current))}</p><p><b>${revisedWorkshopBooks.includes(current.art)?'Fehlerhilfe':'Tipp'}</b> · ${esc(stepHelp(current))}</p>${modelDetail(current)}</details>${stepNotes()}</div>
  ${role==='Maker'?'':stepReadings(current)}
  </section>`
 }
@@ -162,12 +164,6 @@ function stepReadings(s){
   const i=store.cards.findIndex(c=>c.id===id&&canReadCard(c))
   return i<0?'':`<button data-click="openCard(${i})">${esc(id)} · ${esc(lesson(store.cards[i])?.[1]||store.cards[i].title)}</button>`
  }).join(' ')
-}
-function guideProject(){
- newProject(guide.title,guide.id)
- const f=$('#projectForm').elements
- f.idea.value=guide.goal+'\n'+guide.steps[step].check
- f.next.value=guide.reflect||''
 }
 function overview(){
  show(`<h2>Alle Schritte</h2><p>${esc(guide.goal)}</p>

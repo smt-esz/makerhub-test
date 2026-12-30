@@ -33,9 +33,9 @@ function workshopGuide(){
  return guides.find(g=>g.id===entry[work]&&g.work===work)
 }
 // Jeder Bereich hat genau einen Namen. Menü, Startseite, Überschriften und Verweise nehmen ihn von hier.
-const names={Start:'Start',Academy:'Lernen',Explore:'Entdecken',Projects:'Anwenden',Lab:'Forschen',Library:'Nachschlagen',LEAF:'Mein Projekt',Namenswerkstatt:'Namenswerkstatt','Maker Studio':'Maker Studio'}
+const names={Start:'Start',Academy:'Lernen',Explore:'Entdecken',Projects:'Anwenden',Lab:'Forschen',Library:'Nachschlagen',LEAF:'Meine Projekte',Namenswerkstatt:'Namenswerkstatt','Maker Studio':'Maker Studio'}
 // Ein Satzteil unter dem Namen, damit klar ist, was dahinter liegt.
-const navHints={Academy:'Geräte und Wissen',Explore:'Genau hinschauen',Projects:'Etwas bauen',Lab:'Versuche machen',Library:'Ein Wort suchen',LEAF:'Planen und merken'}
+const navHints={Academy:'Geräte und Wissen',Explore:'Genau hinschauen',Projects:'Etwas bauen',Lab:'Versuche machen',Library:'Ein Wort suchen',LEAF:'Läuft, geplant, fertig'}
 const modes=['Academy','Explore','Projects','Lab']
 function currentSection(){
  return page==='Guide'?'Projects':page==='Mein Bereich'?'LEAF':page==='Fuehrerschein'?'Academy':page
@@ -75,7 +75,7 @@ function layerInvitation(){
 // Angefangene Hefte, das zuletzt benutzte zuerst. Hefte am letzten Schritt rücken nach hinten.
 function begunBooks(){
  const rows=Object.keys(store.positions||{}).reverse().map(id=>guides.find(g=>g.id===id))
-  .filter(g=>g&&(work==='Alle'||g.work===work))
+  .filter(g=>g&&bookState(g.id)==='running'&&(work==='Alle'||g.work===work))
  const last=g=>resume(g)===g.steps.length-1
  return [...rows.filter(g=>!last(g)),...rows.filter(last)]
 }

@@ -53,8 +53,8 @@ function libraryHelp(){
  return `<details class="panel"><summary>So nutzt du die Werkstatt · 3 Kurzhilfen</summary>
  <h3>Anleitung fortsetzen</h3><p>Öffne dein Heft wieder im selben Browser. Mit der Übersicht springst du zu einem Schritt. Über „A5-Heft“ kannst du die Seiten drucken.</p>
  <button data-click="go('Projects')">Anleitungen ansehen</button>
- <h3>Eine Idee festhalten</h3><p>Wähle in „Mein Projekt“ den Knopf „Idee festhalten“. Unter „Weiterarbeiten“ kannst du deinen Plan bearbeiten oder eine Beobachtung mit Foto eintragen.</p>
- <button data-click="go('LEAF')">Mein Projekt</button>
+ <h3>Eine Idee festhalten</h3><p>Wähle in „Meine Projekte“ den Knopf „+ Eigene Idee“. Unter „Weiterarbeiten“ schreibst du Notizen dazu, auch mit Foto.</p>
+ <button data-click="go('LEAF')">Meine Projekte</button>
  <h3>Eine Karte beitragen</h3><p>Wähle in „Forschen“ ein Muster. Notiere Frage, Beobachtung und Erkenntnis. Du entscheidest, ob du den Beitrag als Entwurf behältst oder zur Prüfung einreichst.</p>
  <button data-click="go('Lab')">Forschen</button></details>`
 }
