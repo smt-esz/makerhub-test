@@ -1,0 +1,563 @@
+/* Seiten der Anleitung, Wissenskarten und gemeinsame Papiervorlagen. */
+.step {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:center;margin-block:var(--s5)}
+.step svg {width:100%;background:#f3f6f7;border-radius:var(--control-radius)}
+.stepIndex {font:800 1.24em/1 var(--mono);display:inline-block;margin-right:.55em;padding-right:.55em;border-right:2px solid currentColor}
+.evidenceList section {padding-block:var(--s3);border-top:1px solid var(--line)}
+.evidenceList p {margin-block:var(--s2)}
+.evidenceList small {display:block}
+.evidenceList a {color:var(--learn);margin-right:var(--s2)}
+.studyText {display:flow-root}
+.studyText img {float:right;width:30%;max-height:180px;object-fit:contain}
+.studyText small {display:block;margin:var(--s4) 0}
+.studyText b {color:var(--research)}
+.studyText p:nth-of-type(2) b {color:var(--explore)}
+.printcard {border-top:5px solid var(--learn)}
+.printcard p {white-space:pre-wrap}
+.paper {border-top:5px solid var(--ink);padding-top:10px;margin-bottom:var(--s3)}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fields section {border:1px solid;padding:var(--s2);min-height:75px}
+.spread {margin-top:var(--s5);overflow-wrap:anywhere;break-before:page;border-top:3px solid var(--ink);padding-top:var(--s2)}
+.spread:first-of-type {break-before:auto}
+.sourceShot {position:relative;display:block;width:fit-content}
+.sourceShot img {display:block}
+.sourceShot span {position:absolute;left:var(--shot-x);top:var(--shot-y);width:1.55rem;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #ffc000;border-radius:50%;box-shadow:0 0 0 1px #192f45;pointer-events:none}
+.virtualCircuit {display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin:var(--s2) 0 var(--s3)}
+.virtualCircuit button[aria-pressed=true] {background:#dceaf8;border-color:#145bc4;color:#192f45}
+.virtualCircuit [role=status] {font-weight:600}
+.spread footer {font:10pt var(--mono)}
+
+@media screen {
+  .printcard {padding:var(--s4) 0;margin-bottom:var(--s5)}
+  .printcard .label {color:var(--learn)}
+  .printcard h1 {font-size:clamp(26px,2.4vw,34px)}
+  .printcard .notice {margin:var(--s3) 0 var(--s5)}
+  .studyText h2 {margin-top:0;font-size:23px}
+  .studyText img {margin-left:var(--s4);background:var(--paper);border-radius:var(--radius)}
+  .studyText small {border-top:1px solid var(--line);margin:var(--s2) 0 var(--s4)}
+  .studyText .row {gap:var(--s2)}
+  .studyText .row button {font-size:var(--text-note)}
+  .printcard>strong {display:block;margin-top:var(--s5)}
+  .materials {padding:10px 0}
+  .materials p {margin:var(--s1) 0}
+  [data-view=Guide] .panel {border-top:4px solid var(--apply)}
+  .step h2 {font-size:clamp(24px,2.4vw,36px);line-height:1.15}
+  .step p {font-size:17px}
+  .step strong {display:block;font-size:17px;line-height:1.4;letter-spacing:0;background:var(--check-bg);padding:14px;border-left:3px solid var(--apply)}
+  .step strong:before {content:'Prüfe dein Ergebnis';display:block;font:700 15px var(--font);color:var(--apply);margin-bottom:6px}
+  .panel:has(.step)>.row>b {background:var(--ink);color:var(--surface);border-left:6px solid var(--signal);padding:10px var(--s4);font:700 18px var(--mono);border-radius:3px}
+  @media(max-width:650px) {
+    .step {grid-template-columns:1fr;gap:0}
+    .studyText img {margin-left:var(--s2)}
+  }
+
+  /* Anhänger, Schichtbild und Rücksprung zum Arbeitsschritt. */
+  .keyInvite {display:grid;grid-template-columns:auto 1fr auto;gap:var(--s5);text-decoration:none;padding:10px 24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+  .keyInvite:hover {background:#edf3fa;border-color:#9babbc}
+  .keyInvite img {object-fit:contain}
+  .keyInvite svg {display:block;border-radius:6px}
+  .keyInvite.fotobox {margin-block:var(--s5)}
+  .keyInvite strong {display:block;font-size:clamp(20px,2vw,28px);margin-top:4px}
+  .keyInvite .label,.keyAction {color:var(--apply);font-weight:700}
+  [data-view=Lab] .keyInvite .label,[data-view=Lab] .keyAction {color:var(--research)}
+  .moreDigital {margin:8px 12px 0 0}
+  .keyGuide .step h2 {margin-top:12px}
+  .keyGuide .step {margin:14px 0;align-items:start}
+  .keyGuide .materials {border-top:1px solid var(--line);font-size:var(--text-note);color:var(--muted)}
+  .keyGuide .materials summary {min-height:var(--target);font-weight:600;padding:11px 0}
+  .keyGuide details.materials {padding:0 0 8px}
+  .holePreview {max-width:1120px}
+  .holePreview>.row {margin:-10px 0 14px;gap:16px}
+  .holePreview a {font-weight:600;color:var(--learn);text-underline-offset:4px}
+  .holePreview .eyebrow {color:var(--research)}
+  .holeGrid {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:var(--s5)}
+  .layerStudy {padding:18px;background:#e8eef5;display:flex;flex-direction:column}
+  .layerButtons {display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .layerStudy button {padding:8px}
+  .layerStudy figure {margin:12px 0 0}
+  .layerStudy svg {display:block;width:100%;border-radius:5px;background:#414141}
+  .layerStudy figcaption {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--text-note);color:#374554}
+  #holeZoom {align-self:start}
+  .holeJournal {padding:clamp(18px,2.4vw,36px);min-width:0;overflow-wrap:anywhere}
+  .holeJournal h2 {margin:var(--s4) 0 10px}
+  .holeJournal h2 label {font:inherit}
+  .holeJournal textarea,.savedNote blockquote {width:100%;min-height:140px;padding:8px 12px;border:1px solid var(--field-edge);border-left:4px solid var(--apply);margin:0 0 12px;white-space:pre-wrap}
+  .holeJournal small {display:block;margin-top:12px;color:var(--muted)}
+  .holeLink,.holePreview .holeLink {font-weight:700;text-decoration:none;gap:8px;color:var(--research);background:var(--research-bg);border-radius:var(--control-radius);padding:10px 14px}
+  .holeLink:hover {background:#e8dcf9}
+  .step .holeLink {margin-top:14px}
+  .savedNote h2 {scroll-margin-top:96px}
+  /* Werkstück und Notiz auch bei geringer Höhe zusammen zeigen. */
+  @media(min-width:640px) and (max-height:960px) {
+   main:has(.holePreview),main:has(.bookPage) {padding-top:12px}
+   main:has(.bookPage)>.eyebrow,.holePreview .eyebrow {margin-block:0}
+   main:has(.bookPage)>p:empty {display:none}
+   .holePreview>.row {margin:0 0 2px}
+   .holePreview h1,main:has(.bookPage) h1 {font-size:clamp(28px,2.4vw,36px);margin:4px 0}
+   .holePreview>p,.sketchLead,main:has(.bookPage)>.notice {margin:6px 0 10px}
+   .holeGrid {margin-top:10px}
+   .layerStudy {padding:var(--s3)}
+   .layerStudy figure {margin-top:8px}
+   .layerStudy svg {max-width:56vh;margin-inline:auto}
+   .holeJournal {padding:18px}
+   .holeJournal h2 {margin:8px 0}
+   .holeJournal textarea {min-height:110px}
+   .holeJournal p,.holeJournal small {margin:5px 0 10px}
+   .keyGuide {padding:var(--s3) 16px}
+   .bookCover figure svg {max-height:42vh}
+   .keyGuide .step {margin:8px 0}
+   .keyGuide .step svg {max-height:37vh}
+   .keyGuide .step h2 {margin:4px 0 8px;font-size:26px}
+   .keyGuide .step p {margin-bottom:10px}
+   .keyGuide .step strong {padding:10px}
+   .keyGuide .step .holeLink {margin-top:10px}
+   .keyGuide details.materials {padding:0}
+  }
+  @media(max-width:1060px) {
+   .holeGrid {grid-template-columns:1.1fr 1fr}
+   .layerStudy {padding:var(--s3)}
+   .layerButtons button {font-size:var(--text-note);padding:6px}
+   .layerStudy figcaption {font-size:13px}
+   .keyInvite {gap:14px;padding:10px 14px}
+   .keyInvite img,.keyInvite svg {width:112px;height:auto}
+  }
+  @media(min-width:640px) and (max-width:760px) {
+   .keyGuide .step {gap:var(--s3)}
+   .keyGuide .step p,.holeJournal p {font-size:var(--text-body)}
+   .keyGuide .step .holeLink {font-size:15px;padding-inline:8px}
+   .holeGrid {grid-template-columns:1fr}
+   .layerStudy {display:grid;grid-template-columns:1fr 154px;gap:var(--s3);align-items:start}
+   .layerStudy figure {grid-area:1/1/3/2;margin:0}
+   .layerButtons {grid-template-columns:1fr}
+   .layerStudy #holeZoom {width:100%}
+   .holeJournal textarea {min-height:84px}
+  }
+  @media(min-width:761px) and (max-height:700px) {
+   .keyGuide .step p {font-size:var(--text-body)}
+   .keyGuide .step h2 {font-size:23px}
+   .keyGuide .step {margin-block:4px}
+   .keyGuide .step strong {padding-block:6px}
+   .keyGuide .step svg {max-height:33vh}
+   .layerStudy svg {max-width:53vh}
+  }
+  @media(max-width:639px) {
+   .holeGrid {grid-template-columns:1fr}
+   .holePreview>.row {margin-bottom:6px;gap:8px;font-size:var(--text-note)}
+   .holePreview h1 {font-size:28px}
+   .keyInvite {grid-template-columns:1fr 90px;gap:2px 6px;padding:var(--s3) 14px 4px}
+   .keyInvite img,.keyInvite svg {grid-row:1/3;grid-column:2;width:100%;height:auto}
+   .keyInvite .label {font-size:10px;letter-spacing:.6px}
+   .keyAction {min-height:var(--target);display:flex;align-items:center;font-size:15px}
+   .keyInvite strong {font-size:19px}
+   .keyGuide {padding:var(--s3)}
+   section.panel.keyGuide>.row>.spacer {flex:1}
+   .keyGuide>.row:first-child {gap:6px}
+   .keyGuide>.row:first-child button {font-size:13px;padding:6px}
+   .panel.keyGuide>.row>b {padding:10px 8px;font-size:var(--text-note)}
+   .keyGuide .step {grid-template-columns:1fr}
+   .keyGuide .step p {font-size:var(--text-body)}
+   .keyGuide .step strong {padding:10px}
+   .step .holeLink {padding:10px 8px;font-size:15px}
+   .layerStudy figcaption {flex-wrap:wrap;gap:0 6px}
+  }
+}
+
+@media print {
+  @page {size:A5 landscape;margin:8mm}
+  :root {--muted:#354252;--font:Lexend,"Segoe UI",system-ui,sans-serif}
+  body {background:white;font-size:15px;line-height:normal}
+  .noprint,body:has(dialog[open])>*:not(dialog) {display:none!important}
+  dialog[open] {position:static;inset:auto;overflow:visible;border:0;width:100%;max-inline-size:none;max-height:none;height:auto!important;margin:0;padding:0}
+  dialog::backdrop {display:none}
+  .paper,.spread {font-size:var(--print-body)}
+  .paper h1 {font-size:22pt;margin:var(--print-gap) 0}
+  .paper p {margin:2mm 0}
+  .fields {grid-template-columns:repeat(var(--cols),1fr);margin-top:5mm;gap:var(--print-gap)}
+  .fields section {height:36mm;padding:var(--print-gap)}
+  .poster {font-size:22pt}
+  .poster h1 {font-size:42pt}
+  .poster .fields section {height:87mm;padding:7mm}
+  .spread {margin:0;line-height:1.28}
+  .spread h2 {margin:var(--print-gap) 0;font-size:17pt}
+  .spread .step {margin:2mm 0;grid-template-columns:45% 1fr}
+  .spread .step strong {border-left:2pt solid;padding-left:var(--print-gap);display:block}
+  .spread svg {max-height:54mm;background:white;print-color-adjust:exact}
+  .spread .fields section {height:auto;min-height:34mm}
+  .spread p {margin:var(--print-gap) 0}
+  .spread .folio {display:block;font:700 10pt var(--mono);border-bottom:1pt solid;padding:2mm 0}
+  .spread footer {border-top:1pt solid var(--muted);padding-top:var(--print-gap)}
+  .spread.poster {font-size:20pt}
+  .spread.poster h2 {font-size:36pt}
+  .spread.poster .fields section {min-height:84mm;overflow-wrap:anywhere}
+  .spread:has(.stepIndex) .step {grid-template-columns:49% 1fr;gap:6mm}
+  .spread:has(.stepIndex) svg {max-height:var(--print-art)}
+  .spread:has(.stepIndex) footer {font:var(--print-note)/1.2 sans-serif}
+  .spread:has(.stepIndex) h2 {display:flex;align-items:center}
+  .printcard {font-size:var(--print-body);padding:var(--s2)}
+  .printcard h1 {font-size:22px}
+  .printcard:has(.studyText) {font-size:10pt;padding:0 3px;line-height:1.19}
+  .printcard:has(.studyText) h2 {font-size:13pt;margin:2mm 0}
+  .printcard:has(.studyText) :is(h1,p,small,.notice) {margin:1.3mm 0}
+  .printcard:has(.studyText) small {font-size:var(--print-note)}
+  .printcard:has(.studyText) .notice {font-size:var(--print-note);padding:1mm 2mm}
+  .printcard:has(.studyText) .notice :is(b,p) {display:inline}
+  .printcard:has(.studyText) .notice p {margin-left:2mm}
+  .printcard:has(.studyText) img {width:34mm;height:30mm}
+}
+
+/* Fachentwürfe · dieselbe Lesereihenfolge am Bildschirm und auf Papier. */
+.lessonPage {padding:16px 0 0}
+.lessonPage .limit {font-size:14px;border-left:4px solid var(--signal);background:var(--notice-bg);padding:8px 12px}
+.studyPair {display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;gap:20px;margin-block:16px}
+.studyPair figure {margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.studyPair svg,.enlarged svg {display:block;width:100%;height:auto}
+.studyPair figcaption {color:var(--muted);padding:7px 10px;text-align:center;border-top:1px solid var(--line);font-size:14px}
+.lessonPage p {line-height:1.36;margin:0;white-space:normal}
+.lessonSteps {display:grid;gap:10px;font-size:16px;background:var(--surface)}
+.marker {display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;font-weight:600}
+.marker b {border-radius:50%;background:#192f45;color:#fff;display:grid;place-items:center;width:24px;height:24px;font:700 16px Arial}
+.mistake strong {color:var(--danger)}
+.paths {display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--line);padding-block:12px}
+.paths b {display:block;color:var(--apply);margin-bottom:4px}
+.paths section+section b {color:var(--research)}
+.lessonPage footer {color:var(--muted);border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.cardActions {margin-bottom:16px}
+@media screen and (min-width:930px){
+ dialog:has(.lessonPage,.enlarged) {width:min(980px,94vw)}
+}
+@media screen and (max-width:730px){
+ .studyPair,.paths {grid-template-columns:1fr;gap:12px}
+}
+@media print {
+ .lessonPage {print-color-adjust:exact;padding:2mm 0 0;font:10.4pt/1.26 Arial,sans-serif}
+ .lessonPage .label {font-size:9pt}
+ .printcard.lessonPage h1 {font-size:18pt;margin:1.3mm 0 2mm}
+ .lessonPage .limit {font-size:9pt;padding:1.4mm 2mm}
+ .lessonPage .studyPair {gap:5mm;margin:3mm 0}
+ .lessonPage .lessonSteps {font-size:10.4pt;gap:2.2mm}
+ .lessonPage p {line-height:1.26}
+ .lessonPage figure {break-inside:avoid}
+ .lessonPage figcaption {font-size:9pt;padding:1.5mm}
+ .lessonPage .marker {gap:2mm}
+ .lessonPage .marker b {font-size:10pt;height:5mm;width:5mm}
+ .lessonPage .paths {gap:5mm;padding:2.5mm 0}
+ .lessonPage footer {padding-top:2mm;font-size:8.8pt}
+}
+
+.measures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.measures label {font-size:14px;min-width:0}
+.measures input {width:100%;min-width:0;padding:4px}
+.values {width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 12px}
+.values th,.values td {border:1px solid var(--field-edge);padding:3px;text-align:center}
+.values th {font-size:14px;background:var(--paper)}
+.values th:first-child {width:16%}
+.values td span {display:none}
+.values input {padding:4px;width:100%;min-width:0}
+@media print {
+ .experiment .studyPair {margin:1.6mm 0;grid-template-columns:37% 1fr;gap:3mm}
+ .experiment .studyPair svg {height:35mm}
+ .experiment .lessonSteps {gap:1.2mm}
+ .experiment .paths {padding:1.3mm 0}
+ .experiment .paths b {margin-bottom:0}
+ .experiment figcaption {padding:1mm}
+ .measures {margin:0 0 1.5mm;gap:3mm}
+ .measures label {display:flex;align-items:center;font-size:9pt;white-space:nowrap;gap:1mm}
+ .measures input {flex:1;padding:0;border:0;border-bottom:1px solid #53667c;border-radius:0;height:6mm;min-height:0;font-size:9pt;text-align:center}
+ .experiment .values {margin:0 0 1.4mm}
+ .values th,.values td {font-size:9pt;padding:0.6mm}
+ .values input {display:none}
+ .values td span {display:block;min-height:6mm;overflow-wrap:anywhere;line-height:1.16}
+ .experiment footer {padding-top:1mm}
+}
+
+@media screen {
+ .quickFind {margin-top:12px}
+ .reading a,.empty a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+ #results .lookup {grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+ #results .lookup button {display:flex;flex-direction:column;align-items:stretch;gap:10px;border-top:4px solid var(--learn);max-width:520px;overflow-wrap:anywhere}
+ #results .lookup strong {margin:0;font-size:19px}
+ #results .lookup small {margin-top:auto;color:var(--muted)}
+ #results .lookup [data-kind="Fehlersuche"] {border-color:#a33c23}
+ #results .lookup [data-kind="Vergleich"] {border-color:#68419d}
+ #results .lookup [data-kind="Aufgabe"] {border-color:var(--apply)}
+ .followReading {margin:12px 0}
+ .followReading button {text-align:left;white-space:normal}
+}
+
+@media screen {
+ #results .lookup button>svg {width:100%;height:144px}
+ .lessonPage[data-kind="Grundlage"] .concept {padding:10px;background:#edf4fc}
+ .lessonPage[data-kind="Aufgabe"] .paths section:first-child {padding:10px;background:var(--check-bg)}
+ .lessonPage[data-kind="Fehlersuche"] .mistake {padding:10px;border-left:4px solid #a33c23;background:#fff2ec}
+ .lessonPage[data-kind="Vergleich"] .studyPair figure {border-bottom:4px solid var(--research)}
+ .lessonPage[data-kind="Vergleich"] .paths {gap:0}
+ .lessonPage[data-kind="Vergleich"] .paths section {padding:8px 12px;background:#f5f2fb}
+ .lessonPage[data-kind="Vergleich"] .paths section+section {background:#edf4fc}
+}
+
+@media screen {
+ .bookPage .step figure {margin:0;min-width:0}
+ .keyGuide .step>.bookText>h2 {margin-top:0}
+ .bookText .software {margin-top:10px}
+ /* Alle Übungsstationen gleich groß, die Knöpfe immer unten an derselben Stelle. */
+ dialog[open]:has(.stationNav) {display:flex;flex-direction:column;height:min(720px,90dvh);padding-bottom:0}
+ dialog[open]:has(.stationNav)>* {flex-shrink:0}
+ .stationNav {position:sticky;bottom:0;margin-top:auto;padding:12px 0 18px;background:var(--surface);border-top:1px solid var(--line)}
+ @media(min-width:1001px),(max-width:639px){.virtualCircuit [role=status] {flex-basis:100%}}
+ main>.stepLimit {display:grid;align-content:center}
+ .bookText .software img {width:100%}
+ .bookPage .step figure svg {display:block}
+ .prep {display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;line-height:1.45;margin:10px 0}
+ .prep span {flex:1 1 270px;overflow-wrap:anywhere}
+ .prep b {display:block;color:var(--apply)}
+ .pageTurn {margin-top:12px}
+ .bookNotes {display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid var(--line);margin-top:14px}
+ .bookNotes details {margin:0}
+ .bookNotes summary {min-height:44px;padding:12px 0;font-weight:600;cursor:pointer}
+ .bookNotes details[open] {flex-basis:100%}
+ .stepIndexGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(222px,100%),1fr));gap:12px;padding:5px}
+ .stepIndexGrid button {text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:8px;white-space:normal;justify-content:start;padding:12px}
+ .stepIndexGrid svg {width:100%;height:clamp(110px,17vh,158px);background:var(--paper)}
+ .stepIndexGrid [aria-current] {border:2px solid var(--apply);background:var(--check-bg)}
+ .stepIndexGrid span {color:var(--apply)}
+ dialog:has(.stepIndexGrid) {width:min(980px,94vw)}
+}
+@media print {
+ .spread .printHelp {font-size:10pt;line-height:1.27}
+ .spread .printLimit {border-left:2pt solid;padding-left:var(--print-gap)}
+ .spread.printLong .step {display:block}
+ .spread.printLong .step > :first-child {break-inside:avoid}
+ .spread.printLong .step svg {max-height:42mm}
+}
+
+.realViews {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.realViews figure {margin:0;display:grid;grid-template-rows:92px auto;align-items:center}
+.realViews svg {display:block;width:100%;height:100%}
+.realViews figcaption {align-self:start;font-size:15px;line-height:1.35}
+.viewCredit {font-weight:700}
+@media screen {
+ .cutStudy {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:16px;padding:14px 0}
+ .cutStudy h3 {margin-top:0}
+ .cutStudy button[aria-pressed=true] {background:var(--ink);color:white}
+ .cutResult {padding:12px;background:var(--paper)}
+ .cutResult svg {width:100%;max-height:160px}
+ .cutResult p {margin:0}
+ .bookPage>button {white-space:normal;margin-top:8px;max-width:100%;text-align:left}
+}
+@media screen and (max-width:760px){
+ .realViews {grid-template-columns:1fr}
+}
+@media print {
+ .spread:has(.realViews) .step svg {max-height:41mm}
+ .spread:has(.realViews) .step {margin:1mm 0}
+ .spread:has(.realViews) p {margin:1.4mm 0}
+ .spread .viewCredit,.spread .realViews figcaption {font:9pt/1.12 Arial}
+ .spread .realViews figure {grid-template-rows:15mm auto}
+ .spread .realViews svg {max-height:14mm}
+}
+
+@media screen {
+ .bookPage .studyJump {margin:0 0 12px;color:var(--apply)}
+}
+
+.missionTask {display:flex;align-items:center;gap:12px}
+.missionTask :is(img,svg) {width:23%;height:100px;object-fit:contain}
+.mission .noteLine {padding:8px 0 16px;border-bottom:1px solid var(--ink)}
+@media print {
+ .spread.mission {font:11pt/1.26 Arial,sans-serif}
+ .spread.mission h2 {margin:2mm 0;font-size:16pt}
+ .missionTask :is(img,svg) {flex:none;height:28mm;width:40mm}
+ .spread.mission p {margin:1mm 0}
+ .mission .noteLine {padding:2mm 0 6mm}
+ .spread.mission .fields {margin-top:3mm}
+ .spread.mission .fields section {min-height:22mm;padding:2mm}
+}
+
+@media screen {
+ .missionTask :is(img,svg) {flex:none;min-width:96px;max-width:180px}
+ .missionTask div {min-width:0}
+ @media(max-width:520px){.missionTask {flex-direction:column}.missionTask :is(img,svg){width:145px}}
+}
+
+
+/* Titelseite und Schlussseite eines Hefts. */
+@media screen {
+ .bookCover {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:var(--s4) var(--s6);align-items:start}
+ .bookCover figure,.bookEnd figure {margin:0;min-width:0}
+ .bookCover figure svg {display:block;width:100%;background:#f3f6f7;border-radius:var(--control-radius)}
+ .bookCover figcaption {margin-top:var(--s3);font-size:15px;color:var(--muted)}
+ .bookCover figcaption b {display:inline-block;margin-left:6px;color:var(--surface);background:var(--ink);border-left:6px solid var(--signal);border-radius:3px;padding:6px 12px}
+ .bookCover dl {margin:0;grid-column:2;grid-row:1 / 3}
+ .bookCover dl div {padding:10px 0;border-bottom:1px solid var(--line)}
+ .bookCover dl div:first-child {padding-top:0}
+ .bookCover dt {font-weight:700;color:var(--apply)}
+ .bookCover dd {margin:2px 0 0;font-size:17px;line-height:1.45}
+ .bookCover dd span {display:block;font-size:15px;color:var(--muted)}
+ .bookEnd h2 {margin-top:var(--s5)}
+ .bookEnd .step h2 {margin-top:0}
+ .finalChecks {list-style:none;margin:0 0 var(--s4);padding:0}
+ .finalChecks li {position:relative;padding:10px 10px 10px 42px;margin-bottom:6px;background:var(--check-bg);font-weight:600}
+ .finalChecks li::before {content:"";position:absolute;left:12px;top:12px;width:16px;height:16px;border:2px solid var(--apply);border-radius:3px;background:var(--surface)}
+ .panel.bookEnd>.row>b {background:var(--ink);color:var(--surface);border-left:6px solid var(--signal);padding:10px var(--s4);font:700 18px var(--mono);border-radius:3px}
+ .onward {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+ .onward p,.onward a {margin:0;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--control-radius);background:var(--paper)}
+ .onward b {display:block;color:var(--apply);font-size:var(--text-note)}
+ .onward a {display:flex;gap:var(--s3);justify-content:flex-start;text-decoration:none;font-weight:600}
+ .onward a:hover {background:var(--hover)}
+ .onward a svg {width:120px;flex:none}
+ .bookExtras .cutStudy:first-child {margin-top:0}
+ .keyGuide .step .uncheckedNote {font-size:14px;color:var(--muted);margin:10px 0 0}
+ @media(min-width:561px) and (max-width:760px) {
+  .keyGuide .step .uncheckedNote {margin-top:4px;line-height:1.2}
+ }
+ .modelView {margin:var(--s3) 0}
+ .modelView img {display:block;max-width:360px;width:100%}
+ @media(max-width:700px) {
+  .bookCover,.onward {grid-template-columns:minmax(0,1fr)}
+  .bookCover dl {grid-column:auto;grid-row:auto}
+ }
+}
+@media print {
+ .printCover .step {grid-template-columns:42% 1fr;align-items:start}
+ .printCover dl {margin:0;font-size:10.5pt;line-height:1.25}
+ .printCover dt {font-weight:700}
+ .printCover dd {margin:0 0 2.2mm}
+ .printKind {border-top:1pt solid;padding-top:1.5mm}
+ .printEnd h2 {margin:2mm 0}
+ .printEnd p {margin:2mm 0}
+ .printEnd .finalChecks {list-style:none;margin:0;padding:0}
+ .printEnd .finalChecks li {margin-bottom:1.6mm;font-weight:700}
+ .printEnd .finalChecks li::before {content:"";display:inline-block;width:3.4mm;height:3.4mm;border:1pt solid;margin-right:2.5mm;vertical-align:-0.5mm}
+ .printEnd .noteLine {margin-top:3mm;padding-bottom:8mm;border-bottom:1pt solid}
+ .printEnd:has(.realViews) .noteLine {margin-top:1mm;padding-bottom:4mm}
+}
+
+/* Geräteführerschein */
+.passInvite {margin:var(--s3) 0 var(--s6)}
+.passInvite .grid,.passChoice {grid-template-columns:repeat(3,minmax(0,1fr))}
+.passChoice + .panel {margin-top:var(--s5)}
+.passTile {display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+.passTile svg {width:100%;height:150px}
+.passTile strong {font-size:20px}
+.passTop {align-items:center;gap:var(--s4)}
+.passTop h1 {margin:0}
+.passSteps {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:var(--s3) 0}
+.passSteps button {display:flex;align-items:center;gap:8px;padding:8px;font-size:15px}
+.passSteps b {display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--surface)}
+@media(min-width:1001px) and (max-width:1250px) {
+ .passSteps button {font-size:14px;gap:6px;padding:8px 6px}
+}
+.passSteps [aria-current] {background:var(--selected);border-color:var(--ink)}
+.passBody {min-height:min(560px,62dvh);padding:var(--s5);scroll-margin-top:72px}
+.passBody h2 {margin-top:0}
+.passSplit {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s6);align-items:start}
+.passSplit figure {margin:0}
+.passSplit figure svg {display:block;width:100%;height:min(420px,48dvh);background:var(--paper);border-radius:var(--radius)}
+.passSplit figcaption {font-size:14px;color:var(--muted);margin-top:6px}
+.passNumbers {display:flex;flex-wrap:wrap;gap:8px;margin:var(--s3) 0}
+.passNumbers button {min-width:46px;font-weight:700}
+.passNumbers [aria-pressed=true] {background:var(--ink);color:var(--surface)}
+.passInfo {min-height:190px}
+.passInfo h3 {margin:0 0 6px;font-size:22px}
+.passInfo p {font-size:18px}
+.passTry {background:var(--check-bg);padding:10px 12px;border-radius:var(--control-radius)}
+.passTry b {display:block;font-size:14px}
+.passUses {list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.passUses li {border-left:5px solid var(--signal);background:var(--paper);padding:12px 14px}
+.passUses p,.passFlow p {margin:4px 0 0}
+.passFlow {padding-left:0;list-style:none;counter-reset:pass;display:grid;gap:12px}
+.passFlow li {counter-increment:pass;position:relative;padding-left:44px;min-height:30px}
+.passFlow li::before {content:counter(pass);position:absolute;left:0;top:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--surface);font-weight:700}
+.passSafe {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:var(--s6);align-items:start}
+.passSafe h3 {margin-top:0}
+.passLights {list-style:none;padding:0;display:grid;gap:10px}
+.passLights li {display:flex;gap:12px}
+.passLights span {flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink)}
+.passAsk {font-size:22px;font-weight:700;margin:var(--s3) 0}
+.passOptions {display:grid;gap:10px}
+.passOptions button {text-align:left;font-size:18px;padding:14px 16px}
+.passOptions [data-result=ja] {background:var(--check-bg);border-color:var(--apply)}
+.passOptions [data-result=nein] {background:var(--notice-bg);border-color:var(--danger)}
+.passReply {min-height:64px;margin:var(--s3) 0;font-size:17px}
+.passTurn {margin-top:var(--s3)}
+@media(max-width:900px) {
+ .passInvite .grid,.passChoice {grid-template-columns:1fr}
+}
+@media(min-width:1251px) {
+ .passSteps.seven {grid-template-columns:repeat(7,minmax(0,1fr))}
+ .passSteps.seven button {font-size:14px;gap:6px;padding:8px 6px}
+}
+@media(min-width:561px) and (max-width:1250px) {
+ .passSteps.seven {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .passSteps.seven button {font-size:14px;gap:6px;padding:8px 6px}
+}
+@media(max-width:1000px) {
+ .passSteps {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px) {
+ .passSplit {grid-template-columns:minmax(0,1fr)}
+ .passSteps {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .passSteps button {font-size:14px;padding:6px}
+}
+@media print {
+ .passPaper {font:10pt/1.25 Arial,sans-serif;min-height:0}
+ .spread.passPaper p {margin:1mm 0}
+ .passCard {display:grid;grid-template-columns:52mm 1fr;gap:8mm;margin-top:2mm}
+ .passCard svg {width:100%;height:44mm}
+ .passCard>div:first-child p {border-bottom:1pt solid;margin:0 0 4mm;height:9mm;font-size:9pt}
+ .passCard h2 {margin:0 0 1mm}
+ .passCard ul {list-style:none;padding:0;margin:1mm 0 2.5mm}
+ .passCard li {position:relative;padding-left:6mm;margin-bottom:.8mm}
+ .passCard li::before {content:"";position:absolute;left:0;top:.5mm;width:3mm;height:3mm;border:1pt solid}
+ .passCard .passFree {border-bottom:1pt solid;height:5mm}
+ .passSign {display:grid;grid-template-columns:2fr 1fr;gap:8mm}
+ .passSign span {border-top:1pt solid;padding-top:1mm;margin-top:5mm;font-size:9pt}
+ .passPaper footer {font-size:9pt;margin:2mm 0 0;padding:0}
+}
+
+/* Das Bild ist im Heft das Wichtigste. Quer steht es breiter neben dem Text, hochkant darüber. */
+@media screen {
+ @media(min-width:1100px) and (orientation:landscape) {
+  .bookPage.keyGuide .step {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  .bookPage.keyGuide .step svg {max-height:46vh}
+ }
+ @media(min-width:640px) and (max-width:1000px) and (min-height:600px),(min-width:640px) and (max-width:1050px) and (orientation:portrait) {
+  .bookPage.keyGuide .step {grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .bookPage.keyGuide .step svg {max-height:34vh}
+ }
+ /* „Weiter“ bleibt am unteren Rand sichtbar, auch wenn daneben ein Programm offen ist. */
+ .pageTurn,.passTurn {position:sticky;bottom:0;z-index:2;padding-block:8px;background:var(--surface);box-shadow:0 -1px var(--line)}
+ .passTurn {background:var(--paper)}
+ @media(max-width:639px) {
+  .besideButton:not([data-click*=Fotobox]) {display:none}
+ }
+ main:has(.passPage) {padding-top:12px}
+ .passTop .eyebrow {margin:0}
+ .passTop h1 {font-size:clamp(26px,2.4vw,34px)}
+ @media(min-width:701px) and (max-height:900px) {
+  .passSteps {margin:var(--s2) 0}
+  .passBody {min-height:min(480px,58dvh);padding:var(--s4) var(--s5)}
+  .passSplit figure svg {height:min(360px,42dvh)}
+ }
+ @media(min-width:561px) and (max-width:1000px) {
+  .passSplit {gap:var(--s4)}
+  .passSplit figure svg {height:min(360px,42dvh)}
+  .passInfo p {font-size:17px}
+  .passNumbers {gap:6px}
+  .passNumbers button {min-width:44px;padding-inline:0}
+ }
+ /* Halber Bildschirm neben einem Programm: Bild, Text und Kontrollfrage passen ohne Scrollen. */
+ @media(min-width:640px) and (max-width:1000px) and (min-height:600px) and (max-height:850px) {
+  main:has(.bookPage) {padding-top:6px}
+  main:has(.bookPage)>.eyebrow {display:none}
+  main:has(.bookPage) h1 {font-size:24px}
+  main:has(.bookPage)>.notice {padding:4px 12px;margin:4px 0 8px}
+  .bookPage.keyGuide {padding-block:8px}
+  .bookPage.keyGuide .step {margin:6px 0;gap:8px}
+  .bookPage.keyGuide .step svg {max-height:26vh}
+  .bookPage.keyGuide .step h2 {font-size:22px;margin:0 0 4px}
+  .bookPage.keyGuide .step p {margin-bottom:6px;line-height:1.4}
+  .bookPage.keyGuide .step strong {padding:6px 10px}
+  .bookPage .pageTurn {margin-top:0}
+  .bookPage .virtualCircuit {margin:0 0 2px}
+ }
+}

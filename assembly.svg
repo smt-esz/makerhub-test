@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 252" fill="none" stroke="#242a2d" stroke-width="2.4" stroke-linejoin="round">
+<defs>
+ <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".9" fill="#afbec1" stroke="none"/></pattern>
+ <g id="plate"><path d="M-112 -48H94Q112 -48 112 -30V30Q112 48 94 48H-112L-138 0Z M-95 0a13 13 0 1 0 26 0a13 13 0 1 0-26 0" fill-rule="evenodd"/></g>
+</defs>
+<rect width="420" height="252" fill="url(#dots)" stroke="none"/>
+<g transform="translate(221 137) matrix(.98 -.36 .74 .51 0 0)">
+<use href="#plate" y="46" x="-35" fill="#c6d3d9" stroke="none"/>
+</g>
+<g transform="translate(212 146)">
+<g transform="matrix(.98 -.36 .74 .51 0 17)"><use href="#plate" fill="#d69612"/></g>
+<path d="M-135 50v17l61 15 202-74q9-4 4-11v-17L95-5-74 62Z" fill="#e3a212"/>
+<g transform="matrix(.98 -.36 .74 .51 0 0)"><use href="#plate" fill="#ffc000"/>
+<path d="M-40 24V-24H-22L-7 0 9-24H27V24H11V0L-6 22-24 0V24Z" fill="#242a2d"/>
+<path d="M45-22H83M45-6H83M45 10H70" stroke-width="6"/></g></g>
+<path d="M132 175V73M178 157V61" stroke-dasharray="5 6" stroke-width="1.5"/>
+<g transform="translate(130 73) rotate(-17)"><ellipse rx="55" ry="27" cy="6" stroke-width="10"/><ellipse rx="55" ry="27" stroke-width="12"/><ellipse rx="55" ry="27" stroke="#83b9d8" stroke-width="7"/><path d="M45-15l6 9" stroke-width="4"/></g>
+<path d="M272 27v45m-8-10 8 10 8-10" stroke-width="4"/>
+<path d="M120 210l16 21m-5-7 221-81m-8-12 16 24M72 75H32v55h30" stroke-width="1.4"/>
+<g fill="#242a2d" stroke="none" font-family="monospace" font-size="15" font-weight="bold"><text x="15" y="149">Ø 6</text><text x="222" y="209" transform="rotate(-20 222 209)">50 mm</text></g></svg>

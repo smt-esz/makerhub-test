@@ -1,0 +1,171 @@
+/* Gemeinsame Werte für Anwendung, Prüfseite und Druck. */
+:root {
+  --ink:#17212d;
+  --paper:#f5f7fa;
+  --surface:#fff;
+  --muted:#495b6e;
+  --line:#d3dce6;
+  --field-edge:#718397;
+  --signal:#ffc000;
+  --yellow:var(--signal);
+  --signal-hover:#ffce40;
+  --focus:#0d58b7;
+  --hover:#eaf2fc;
+  --selected:#fff1c6;
+  --disabled:#eef1f5;
+  --danger:#952923;
+  --notice-bg:#fff6dd;
+  --check-bg:#e7f5f0;
+  --research-bg:#f3eefb;
+  --learn:#1058b7;
+  --explore:#a44308;
+  --apply:#08674f;
+  --research:#6e3ea1;
+  --font:Inter,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,Consolas,monospace;
+  --text-note:15px;
+  --text-label:13px;
+  --text-body:16px;
+  --text-section:clamp(22px,2vw,26px);
+  --text-title:clamp(32px,3vw,46px);
+  --leading:1.5;
+  --s1:4px;
+  --s2:8px;
+  --s3:12px;
+  --s4:16px;
+  --s5:20px;
+  --s6:24px;
+  --s8:32px;
+  --frame:1600px;
+  --rail:222px;
+  --grid-min:210px;
+  --grid-gap:var(--s4);
+  --header:72px;
+  --target:44px;
+  --control-radius:6px;
+  --radius:10px;
+  --action-pad:9px 14px;
+  --icon-size:20px;
+  --media-height:clamp(200px,24vw,368px);
+  --image-shadow:drop-shadow(3px 11px 6px #19314d26);
+  --duration:160ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --snap:var(--duration) var(--ease);
+  --print-body:11pt;
+  --print-note:9pt;
+  --print-gap:3mm;
+  --print-art:58mm;
+}
+* {box-sizing:border-box}
+body {margin:0;color:var(--ink);background:var(--paper);font:var(--text-body)/var(--leading) var(--font)}
+main,dialog,article,button {overflow-wrap:anywhere}
+main,.spacer,fieldset,label {min-width:0}
+h1,h2,h3,strong {line-height:1.14;letter-spacing:-.03em}
+h1 {font-size:var(--text-title);margin:var(--s2) 0 var(--s3)}
+h2 {font-size:var(--text-section);margin:var(--s8) 0 var(--s4)}
+h3 {font-size:19px;margin:0 0 var(--s2)}
+p {line-height:1.55;margin:6px 0 14px}
+small,.muted,.empty {color:var(--muted)}
+small {font-size:var(--text-note)}
+a {color:inherit;text-underline-offset:.2em}
+button,input,textarea,select {font:inherit;color:inherit}
+.row {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spacer {flex:1}
+.hide,[hidden] {display:none!important}
+.notice {padding:var(--s3) var(--s4);margin:var(--s4) 0;font-size:var(--text-note);background:var(--notice-bg);border-left:4px solid var(--signal);border-radius:3px}
+.notice p:last-child {margin-bottom:0}
+.danger {color:var(--danger)}
+.subtle {background:var(--disabled)}
+.label,.eyebrow,.num,.kicker,aside h5,.rooms span {
+  font:700 var(--text-label)/1.5 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)
+}
+.eyebrow {color:var(--tone,var(--muted));margin:var(--s4) 0 var(--s2)}
+.tag {display:inline-block;background:var(--disabled);padding:5px var(--s2);border-radius:var(--s1);font-size:13px;margin:3px var(--s2) 3px 0}
+dialog {color:var(--ink);background:var(--surface);width:min(780px,95vw);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s6)}
+dialog::backdrop {background:#12233599}
+
+@media screen {
+  /* Gemeinsame Bedienzustände, auch für Links und aufklappbare Bereiche. */
+  button,input,textarea,select,summary,a {
+    min-height:var(--target);min-width:var(--target);max-width:100%;
+    scroll-margin-top:calc(var(--header) + var(--s5))
+  }
+  a {display:inline-flex;align-items:center;justify-content:center}
+  button,input,textarea,select {border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface)}
+  button {padding:var(--action-pad);font-weight:600;cursor:pointer;transition:background-color var(--snap),border-color var(--snap),transform var(--snap)}
+  button:where(:not(:disabled)):hover {background:var(--hover);border-color:#95a9c1}
+  button:not(:disabled):active {transform:scale(.98)}
+  button.primary {color:var(--ink);background:var(--signal);border-color:transparent;font-weight:700}
+  button.primary:where(:not(:disabled)):hover {background:var(--signal-hover)}
+  button.active,button.active:hover,aside button[aria-current=page],aside button[aria-current=page]:hover {
+    color:var(--surface);background:var(--ink);font-weight:700
+  }
+  button:disabled,button.primary:disabled {background:var(--disabled);color:var(--muted);border-color:var(--line);cursor:default;opacity:1}
+  :focus-visible,input:focus,textarea:focus,select:focus {outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 2px var(--surface)}
+  main:focus {outline:none;box-shadow:none}
+  summary {cursor:pointer;padding:var(--s3) 0}
+  label {display:block;font-weight:600;font-size:var(--text-note)}
+  input,textarea,select {padding:var(--s2) 10px;border-color:var(--field-edge);font-size:var(--text-body);font-weight:400}
+  label :is(input,textarea,select) {display:block;width:100%;margin:6px 0 10px}
+  input::placeholder,textarea::placeholder {color:var(--muted);opacity:1}
+  input[type=checkbox],input[type=radio] {flex:none;width:var(--target);height:var(--target);margin:0;accent-color:var(--ink)}
+  textarea {min-height:100px;resize:vertical}
+  .check {display:flex;gap:var(--s2);align-items:center;font-weight:400}
+  .formgrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+  dialog form {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);margin-block:14px}
+  .dialogBar {display:flex;justify-content:flex-end;align-items:center;position:sticky;top:calc(-1 * var(--s6));background:var(--surface);z-index:2;padding:var(--s2) 0;margin-top:calc(-1 * var(--s4))}
+  .dialogBar button {width:var(--target);padding:0}
+  dialog :is(button,input,select,textarea,summary,a) {scroll-margin-top:64px}
+  /* Springt das Formular zu einem leeren Feld, bleibt dessen Name sichtbar. */
+  dialog label :is(input,select,textarea) {scroll-margin-top:104px}
+  dialog h2:first-of-type {margin-top:var(--s3)}
+  .search {width:100%;padding:var(--s3);margin:10px 0 var(--s4)}
+  .pillrow {display:flex;gap:6px;flex-wrap:wrap}
+  .pillrow button {font-size:var(--text-note);padding:7px 10px}
+  .listitem {display:flex;gap:var(--s3);align-items:center;padding:var(--s4) 10px;border-bottom:1px solid var(--line)}
+  .listitem:last-child {border:0}
+  .listitem strong {display:block}
+  .listitem .muted {font-size:var(--text-note)}
+  .bar {height:7px;background:#dce6e8;border-radius:5px;overflow:hidden}
+  .bar i {display:block;height:100%;background:var(--apply)}
+  .empty {padding:var(--s5)}
+  .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--grid-min),100%),1fr));gap:var(--grid-gap)}
+  .tile,.panel {background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+  .tile {text-align:left;display:block;width:100%;min-height:125px;position:relative}
+  .tile strong {font-size:19px;display:block}
+  .tile p {font-size:var(--text-note);margin:5px 0}
+  .tile small {font-weight:400}
+  .work {border-top:5px solid var(--accent,var(--signal))}
+  .tool.tile {display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 var(--s3);align-items:center;min-height:76px;padding:var(--s3)}
+  .tool strong {font-size:16px}
+  .tool .big {display:flex;grid-row:span 2}
+  .tool svg {width:28px;height:28px}
+  .tool small {display:block}
+  .evidence {display:block;max-width:100%;max-height:230px;object-fit:contain}
+  .portal {padding:var(--s3)}
+  .foot {margin-top:var(--s8);font-size:var(--text-label);color:var(--muted);letter-spacing:.05em}
+  @media(max-width:850px) {
+    :root {--grid-min:200px}
+  }
+  @media(max-width:650px) {
+    .grid:has(.tool) {grid-template-columns:1fr}
+  }
+  @media(max-width:520px) {
+    :root {--grid-gap:var(--s3)}
+    .grid:has(article,.panel,.work .num),.formgrid {grid-template-columns:minmax(0,1fr)}
+    .tile {padding:var(--s3)}
+    .tile strong {font-size:16px}
+    .listitem {flex-wrap:wrap}
+    section.panel>.row>.spacer {flex:1 0 100%}
+    dialog {padding:14px}
+    .dialogBar {top:-14px;margin-top:-10px}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  dialog[open],details[open]>:not(summary),.step svg {animation:appear var(--snap)}
+  @keyframes appear {from{transform:translateY(4px);opacity:.8}}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  button:not(:disabled):active,.rooms button:hover img {transform:none!important}
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 182" role="img">
+<title>Bewegungsraum</title>
+<g stroke="#192e43" stroke-width="2" fill="#ffbf12" stroke-linecap="round" stroke-linejoin="round"><rect x="67" y="34" width="106" height="106" rx="3" fill="#dbeaf8"/>
+<path d="M94 66H146V94H94Z"/><path d="M39 10H201V149H39Z" stroke-dasharray="6 6" fill="none"/>
+<path d="M21 12V146m-9-124 9-10 9 10m-18 113 9 11 9-11" fill="none" stroke="#145bc4" stroke-width="4"/></g>
+<text fill="#192e43" x="120" y="170" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold">Bewegungsraum</text></svg>

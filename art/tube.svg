@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 182" role="img">
+<title>Röhre mit drei Stiften</title>
+<g stroke="#192e43" stroke-width="2" fill="#ffbf12" stroke-linecap="round" stroke-linejoin="round"><path d="M88 74V30L97 12L106 30V74ZM134 74V30L143 12L152 30V74Z" fill="#087359"/><path d="M111 74V24L120 6L129 24V74Z" fill="#145bc4"/>
+<path d="M76 62V136Q120 156 164 136V62Q120 84 76 62Z"/><path d="M76 62Q120 84 164 62" fill="none"/><path d="M150 69V141" stroke-dasharray="5 5" fill="none"/></g>
+<text fill="#192e43" x="120" y="170" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold">Röhre mit drei Stiften</text></svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 182" role="img">
+<title>Stützen im Schnitt</title>
+<g stroke="#192e43" stroke-width="2" fill="#ffbf12" stroke-linecap="round" stroke-linejoin="round"><path d="M20 140H220" stroke-width="6"/><path d="M29 135V22H207V51H62V135Z"/>
+<path d="M91 134V58H202V134M91 58l27 76 29-76 28 76 27-76" fill="none" stroke="#145bc4" stroke-width="6"/><path d="M84 55H207" stroke="#145bc4" stroke-dasharray="4 6"/></g>
+<text fill="#192e43" x="120" y="170" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold">Stützen im Schnitt</text></svg>
